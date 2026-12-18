@@ -1,0 +1,21 @@
+# Konum Tabanlı Yoklama Sistemi
+
+**Proje:** Konum Tabanlı Bir Yoklama Sisteminin Geliştirilmesi ve Sahte Konum Saldırılarına Karşı Dayanıklılığının Değerlendirilmesi
+
+**Öğrenci:** 23120205010 Mehmet Emin Durmuş  
+**Danışman:** Ammar Daşkın  
+**Ders:** BIL497 Bitirme Projesi I — İstanbul Medeniyet Üniversitesi, Bilgisayar Mühendisliği
+
+## Bileşenler
+- `backend/` — Flask REST API, web paneli ve SQLite veritabanı
+- `android-app/` — Kotlin Android uygulaması (Fused Location Provider + `isMock()` tespiti)
+
+## Çalıştırma (Backend)
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python app.py
+
+Tarayıcı: http://localhost:5000 — varsayılan giriş: admin / admin123
