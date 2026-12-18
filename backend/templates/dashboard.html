@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <h1>Oturumlar</h1>
+  <a class="btn" href="{{ url_for('web.session_new') }}">+ Yeni Oturum</a>
+</div>
+{% if sessions %}
+<table class="table">
+  <thead>
+    <tr><th>#</th><th>Ders</th><th>Başlık</th><th>Başlangıç</th><th>Bitiş</th><th>Yarıçap</th><th>Durum</th></tr>
+  </thead>
+  <tbody>
+  {% for s in sessions %}
+    <tr>
+      <td><a href="{{ url_for('web.session_detail', sid=s.id) }}">{{ s.id }}</a></td>
+      <td>{{ s.course_code }}</td>
+      <td>{{ s.title or '-' }}</td>
+      <td>{{ s.starts_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>{{ s.ends_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td>{{ s.radius_m }} m</td>
+      <td>
+        {% if s.starts_at <= now <= s.ends_at %}
+          <span class="badge badge-ok">Aktif</span>
+        {% elif now < s.starts_at %}
+          <span class="badge badge-warn">Başlamadı</span>
+        {% else %}
+          <span class="badge badge-muted">Bitti</span>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="hint">Henüz oturum yok. "Yeni Oturum" ile başlayın.</p>
+{% endif %}
+{% endblock %}

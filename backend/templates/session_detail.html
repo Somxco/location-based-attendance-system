@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Oturum #{{ s.id }} — {{ s.course_code }}</h1>
+<p class="hint">{{ s.title or '' }}</p>
+
+<div class="stats">
+  <div class="stat"><span>Toplam</span><strong>{{ summary.total }}</strong></div>
+  <div class="stat stat-ok"><span>İçeride</span><strong>{{ summary.inside }}</strong></div>
+  <div class="stat stat-warn"><span>Dışarıda</span><strong>{{ summary.outside }}</strong></div>
+  <div class="stat stat-err"><span>Sahte konum</span><strong>{{ summary.mock }}</strong></div>
+</div>
+
+<h2>Öğrenci Durumları (en son kayıt)</h2>
+{% if latest %}
+<table class="table">
+  <thead><tr><th>Öğrenci No</th><th>Durum</th><th>Sahte</th><th>Hassasiyet</th><th>Zaman</th></tr></thead>
+  <tbody>
+  {% for no, r in latest.items() %}
+    <tr>
+      <td>{{ no }}</td>
+      <td>
+        {% if r.status == 'inside' %}<span class="badge badge-ok">İçeride</span>
+        {% elif r.status == 'mock' %}<span class="badge badge-err">Sahte</span>
+        {% else %}<span class="badge badge-warn">Dışarıda</span>{% endif %}
+      </td>
+      <td>{{ 'Evet' if r.is_mock else 'Hayır' }}</td>
+      <td>{{ '%.1f m' % r.accuracy_m if r.accuracy_m is not none else '-' }}</td>
+      <td>{{ r.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="hint">Bu oturum için kayıt yok.</p>
+{% endif %}
+
+<h2>Tüm Kayıtlar</h2>
+{% if records %}
+<table class="table">
+  <thead><tr><th>Öğrenci No</th><th>Durum</th><th>Sahte</th><th>Hassasiyet</th><th>Zaman</th></tr></thead>
+  <tbody>
+  {% for r in records %}
+    <tr>
+      <td>{{ r.student_no }}</td>
+      <td>{{ r.status }}</td>
+      <td>{{ 'Evet' if r.is_mock else 'Hayır' }}</td>
+      <td>{{ '%.1f m' % r.accuracy_m if r.accuracy_m is not none else '-' }}</td>
+      <td>{{ r.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="hint">Kayıt yok.</p>
+{% endif %}
+{% endblock %}

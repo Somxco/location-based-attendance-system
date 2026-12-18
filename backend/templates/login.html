@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Giriş</h1>
+<form method="post" class="card form">
+  <label>Kullanıcı adı <input name="username" required autofocus></label>
+  <label>Şifre <input name="password" type="password" required></label>
+  <button type="submit">Giriş yap</button>
+  <p class="hint">Varsayılan: <code>admin / admin123</code></p>
+</form>
+{% endblock %}

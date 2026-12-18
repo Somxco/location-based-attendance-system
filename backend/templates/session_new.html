@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Yeni Oturum</h1>
+<form method="post" class="card form">
+  <div class="grid2">
+    <label>Ders kodu <input name="course_code" required placeholder="BIL497"></label>
+    <label>Başlık <input name="title" placeholder="Ders 1"></label>
+    <label>Merkez enlem <input name="center_lat" type="number" step="0.000001" required placeholder="40.9899"></label>
+    <label>Merkez boylam <input name="center_lng" type="number" step="0.000001" required placeholder="29.0244"></label>
+    <label>Yarıçap (m) <input name="radius_m" type="number" min="1" value="50" required></label>
+    <label>Başlangıç <input name="starts_at" type="datetime-local" required></label>
+    <label>Bitiş <input name="ends_at" type="datetime-local" required></label>
+  </div>
+  <button type="submit">Oluştur</button>
+  <p class="hint">Zamanlar sunucunun yerel saatine göre yorumlanır.</p>
+</form>
+{% endblock %}
